@@ -1,4 +1,3 @@
-## Configuration
 ```bash
 $ cat /etc/fedora-release
 Fedora release 22 (Twenty Two)
@@ -57,23 +56,3 @@ H/W path                 Device     Class          Description
 /0/1/0.0.0/3             /dev/sda3  volume         222GiB LVM Physical Volume
 /1                                  power          To Be Filled By O.E.M.
 ```
-
-## Firewall
-
-## Docker
----
-Create Docker group and add current user:
-
-```bash
-sudo groupadd docker
-sudo useradd -G docker ${USER}
-```
-
-Start the Docker daemon and enable automatic startup at boot:
-
-```bash
-sudo systemctl start docker
-sudo systemctl enable docker`
-```
-
-[More on service management with systemd](https://fedoraproject.org/wiki/Systemd)
