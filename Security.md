@@ -17,3 +17,17 @@ If you did not already have postfix (or sendmail) set up, you must enable the se
 sudo systemctl enable postfix
 sudo systemctl start postfix
 ```
+Fail2ban is configured by the file /etc/fail2ban/jail.conf, but you should not modify this file directly. Instead, create a local configuration file at /etc/fail2ban/jail.d/local.conf. Here is an example local.conf that will send an email to root when IPs are banned:
+
+```bash
+[DEFAULT]
+bantime = 3600
+banaction = firewallcmd-ipset
+backend = systemd
+sender = fail2ban@example.com
+destemail = root
+action = %(action_mwl)s
+
+[sshd]
+enabled = true
+```
